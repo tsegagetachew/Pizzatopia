@@ -1,0 +1,20 @@
+Pizzatopia Receipt
+Date: 05/28/2026 04:40:12 PM
+
+Your Order: 
+
+Pizza 1.)
+	Size: LARGE 16"
+	Crust: REGULAR
+	Stuffed Crust: No
+	Toppings: [Pepperoni, Mozzarella, Mushrooms, Bell Peppers, Olives, Tomatoes, Marinara]
+	Price: $21.75
+Pizza 2.)
+	Size: MEDIUM 12"
+	Crust: THICK
+	Stuffed Crust: No
+	Toppings: [Meatball, Parmesan, Buffalo Sauce]
+	Price: $15.50
+
+Order Total: $37.25
+Thank you for visiting Pizzatopia!

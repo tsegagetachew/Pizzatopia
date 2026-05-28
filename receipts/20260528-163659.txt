@@ -1,0 +1,14 @@
+Pizzatopia Receipt
+Date: 05/28/2026 04:36:59 PM
+
+Your Order: 
+
+Pizza 1.)
+	Size: MEDIUM 12"
+	Crust: THIN
+	Stuffed Crust: No
+	Toppings: [Mozzarella, Tomatoes, Basil, Marinara]
+	Price: $13.50
+
+Order Total: $13.50
+Thank you for visiting Pizzatopia!
