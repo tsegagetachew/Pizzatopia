@@ -9,6 +9,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 public class Order {
+
     private ArrayList<Item> cart;
     private LocalDateTime orderTime;
 
@@ -21,47 +22,48 @@ public class Order {
         cart.add(item);
     }
 
-    public ArrayList<Item> getCart() {
-        return cart;
-    }
+    public ArrayList<Item> getCart() { return cart; }
 
     public boolean isEmpty() {
-        return cart.isEmpty();
+        return cart.stream()
+                .findAny()
+                .isEmpty();
     }
 
     public boolean hasPizza() {
-        for (Item item : cart) {
-            if (item instanceof Pizza) return true;
-        }
-        return false;
+        return cart.stream()
+                .anyMatch(item -> item instanceof Pizza);
     }
 
+
+
     public double getTotal() {
-        double total = 0;
-        for (Item item : cart) {
-            total += item.getPrice();
-        }
-        return total;
+        return cart.stream()
+                .mapToDouble(Item::getPrice)
+                .reduce(0, Double::sum);
     }
 
     public void displayOrderDetails() {
-        int pizzaTemp = 1, drinkTemp = 1, knotsTemp = 1;
+        int[] pizzaTemp  = {1};
+        int[] drinkTemp  = {1};
+        int[] knotsTemp  = {1};
 
         System.out.println("\nYour Order: ");
 
-        for (int i = cart.size() - 1; i >= 0; i--) {
-            Item item = cart.get(i);
-            if (item instanceof Pizza) {
-                System.out.println("\nPizza " + pizzaTemp + ".)\n\t" + item);
-                pizzaTemp++;
-            } else if (item instanceof Drink) {
-                System.out.println("\nDrink " + drinkTemp + ".)\n\t" + item);
-                drinkTemp++;
-            } else if (item instanceof GarlicKnots) {
-                System.out.println("\nGarlic Knots " + knotsTemp + ".)\n\t" + item);
-                knotsTemp++;
-            }
-        }
+        cart.stream()
+                .sorted((a, b) -> cart.indexOf(b) - cart.indexOf(a))
+                .forEach(item -> {
+                    if (item instanceof Pizza) {
+                        System.out.println("\nPizza " + pizzaTemp[0] + ".) \n\t" + item);
+                        pizzaTemp[0]++;
+                    } else if (item instanceof Drink) {
+                        System.out.println("\nDrink " + drinkTemp[0] + ".) \n\t" + item);
+                        drinkTemp[0]++;
+                    } else if (item instanceof GarlicKnots) {
+                        System.out.println("\nGarlic Knots " + knotsTemp[0] + ".) \n\t" + item);
+                        knotsTemp[0]++;
+                    }
+                });
 
         System.out.printf("%nOrder Total: $%.2f%n", getTotal());
     }
@@ -106,8 +108,7 @@ public class Order {
             writer.newLine();
             writer.write(String.format("Order Total: $%.2f", getTotal()));
             writer.newLine();
-            writer.write("Thank you for visiting PIZZATOPIA!");
-
+            writer.write("Thank you for visiting Pizzatopia!");
             System.out.println("\nReceipt saved: " + fileName);
 
         } catch (IOException e) {
@@ -115,4 +116,3 @@ public class Order {
         }
     }
 }
-

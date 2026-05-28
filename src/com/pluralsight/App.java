@@ -141,21 +141,24 @@ public class App {
             System.out.println("\t" + temp + ") " + meat);
             temp++;
         }
-        System.out.println("\t0) Skip");
-        System.out.print("Enter your selection: ");
-        int meatChoice = scanner.nextInt();
-        scanner.nextLine();
-
-        if (meatChoice >= 1 && meatChoice <= meats.length) {
-            Topping meatTopping = new Topping(meats[meatChoice - 1], "meat");
-            System.out.print("Would you like extra " + meats[meatChoice - 1] + "? (y/n): ");
-            String extraChoice = scanner.nextLine().trim();
-            if (extraChoice.equalsIgnoreCase("y")) {
-                meatTopping.setExtra(true);
+        System.out.println("\t0) Done");
+        int meatChoice = -1;
+        while (meatChoice != 0) {
+            System.out.print("Enter your selection (0 when done): ");
+            meatChoice = scanner.nextInt();
+            scanner.nextLine();
+            if (meatChoice >= 1 && meatChoice <= meats.length) {
+                Topping meatTopping = new Topping(meats[meatChoice - 1], "meat");
+                System.out.print("Would you like extra " + meats[meatChoice - 1] + "? (y/n): ");
+                if (scanner.nextLine().trim().equalsIgnoreCase("y")) {
+                    meatTopping.setExtra(true);
+                }
+                toppings.add(meatTopping);
+                System.out.println(meats[meatChoice - 1] + " added!");
             }
-            toppings.add(meatTopping);
         }
 
+        //CHEESE TOPPINGS
         formatSpaces();
         String[] cheeses = {"Mozzarella", "Parmesan", "Ricotta", "Goat Cheese", "Buffalo"};
         System.out.println("Cheese Toppings (premium): ");
@@ -164,39 +167,45 @@ public class App {
             System.out.println("\t" + temp + ") " + cheese);
             temp++;
         }
-        System.out.println("\t0) Skip");
-        System.out.print("Enter your selection: ");
-        int cheeseChoice = scanner.nextInt();
-        scanner.nextLine();
-
-        if (cheeseChoice >= 1 && cheeseChoice <= cheeses.length) {
-            Topping cheeseTopping = new Topping(cheeses[cheeseChoice - 1], "cheese");
-            System.out.print("Would you like extra " + cheeses[cheeseChoice - 1] + "? (y/n): ");
-            String extraChoice = scanner.nextLine().trim();
-            if (extraChoice.equalsIgnoreCase("y")) {
-                cheeseTopping.setExtra(true);
+        System.out.println("\t0) Done");
+        int cheeseChoice = -1;
+        while (cheeseChoice != 0) {
+            System.out.print("Enter your selection (0 when done): ");
+            cheeseChoice = scanner.nextInt();
+            scanner.nextLine();
+            if (cheeseChoice >= 1 && cheeseChoice <= cheeses.length) {
+                Topping cheeseTopping = new Topping(cheeses[cheeseChoice - 1], "cheese");
+                System.out.print("Would you like extra " + cheeses[cheeseChoice - 1] + "? (y/n): ");
+                if (scanner.nextLine().trim().equalsIgnoreCase("y")) {
+                    cheeseTopping.setExtra(true);
+                }
+                toppings.add(cheeseTopping);
+                System.out.println(cheeses[cheeseChoice - 1] + " added!");
             }
-            toppings.add(cheeseTopping);
         }
 
+        // Toppings
         formatSpaces();
-        String[] regulars = {"Onions", "Mushrooms", "Bell Peppers", "Olives",
-                "Tomatoes", "Spinach", "Basil", "Pineapple", "Anchovies"};
+        String[] regulars = {"Onions", "Mushrooms", "Bell Peppers", "Olives", "Tomatoes", "Spinach", "Basil", "Pineapple", "Anchovies"};
         System.out.println("Regular Toppings (free): ");
         temp = 1;
         for (String regular : regulars) {
             System.out.println("\t" + temp + ") " + regular);
             temp++;
         }
-        System.out.println("\t0) Skip");
-        System.out.print("Enter your selection: ");
-        int regularChoice = scanner.nextInt();
-        scanner.nextLine();
-
-        if (regularChoice >= 1 && regularChoice <= regulars.length) {
-            toppings.add(new Topping(regulars[regularChoice - 1], "regular"));
+        System.out.println("\t0) Done");
+        int regularChoice = -1;
+        while (regularChoice != 0) {
+            System.out.print("Enter your selection (0 when done): ");
+            regularChoice = scanner.nextInt();
+            scanner.nextLine();
+            if (regularChoice >= 1 && regularChoice <= regulars.length) {
+                toppings.add(new Topping(regulars[regularChoice - 1], "regular"));
+                System.out.println(regulars[regularChoice - 1] + " added!");
+            }
         }
 
+        //Sauces
         formatSpaces();
         String[] sauces = {"Marinara", "Alfredo", "Pesto", "BBQ", "Buffalo Sauce", "Olive Oil"};
         System.out.println("Sauces (free): ");
@@ -205,25 +214,30 @@ public class App {
             System.out.println("\t" + temp + ") " + sauce);
             temp++;
         }
-        System.out.println("\t0) Skip");
-        System.out.print("Enter your selection: ");
-        int sauceChoice = scanner.nextInt();
-        scanner.nextLine();
-
-        if (sauceChoice >= 1 && sauceChoice <= sauces.length) {
-            toppings.add(new Topping(sauces[sauceChoice - 1], "regular"));
+        System.out.println("\t0) Done");
+        int sauceChoice = -1;
+        while (sauceChoice != 0) {
+            System.out.print("Enter your selection (0 when done): ");
+            sauceChoice = scanner.nextInt();
+            scanner.nextLine();
+            if (sauceChoice >= 1 && sauceChoice <= sauces.length) {
+                toppings.add(new Topping(sauces[sauceChoice - 1], "regular"));
+                System.out.println(sauces[sauceChoice - 1] + " added!");
+            }
         }
 
+        // Stuffed crust
         formatSpaces();
         System.out.print("Would you like stuffed crust? (y/n): ");
-        String stuffedChoice = scanner.nextLine().trim();
-        pizza.setStuffedCrust(stuffedChoice.equalsIgnoreCase("y"));
+        pizza.setStuffedCrust(scanner.nextLine().trim().equalsIgnoreCase("y"));
 
+        // final
         pizza.setToppings(toppings);
         order.addItem(pizza);
         System.out.println("\nPizza added to your order!");
         waitAndContinue("");
     }
+
 
     public static void addDrinkScreen(Order order) {
         formatSpaces();
@@ -303,7 +317,9 @@ public class App {
     public static void formatSpaces() {
         System.out.println("\n\n\n\n");
     }
+
 }
+
 
 
 
