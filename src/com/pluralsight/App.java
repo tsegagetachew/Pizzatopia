@@ -158,7 +158,7 @@ public class App {
             }
         }
 
-        //CHEESE TOPPINGS
+        //Cheese Toppings
         formatSpaces();
         String[] cheeses = {"Mozzarella", "Parmesan", "Ricotta", "Goat Cheese", "Buffalo"};
         System.out.println("Cheese Toppings (premium): ");
@@ -300,7 +300,6 @@ public class App {
 
 
     public static Pizza createVeggie(String size) {
-        // This entire method is NEW — builds a pre-set Veggie pizza
         ArrayList<Topping> toppings = new ArrayList<>();
 
         toppings.add(new Topping("Mozzarella",   "cheese"));
