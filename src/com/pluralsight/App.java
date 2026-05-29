@@ -65,7 +65,7 @@ public class App {
 
             switch (userOption) {
                 case 1 -> addPizzaScreen(order);
-                case 2 -> addSignaturePizSzaScreen(order);
+                case 2 -> addSignaturePizzaScreen(order);
                 case 3 -> addDrinkScreen(order);
                 case 4 -> {
                     order.addItem(new GarlicKnots());
@@ -238,8 +238,9 @@ public class App {
         waitAndContinue("");
     }
 
-    public static void addSignaturePizSzaScreen(Order order) {
+    public static void addSignaturePizzaScreen(Order order) {
         formatSpaces();
+        System.out.println("Signature Pizzas: ");
         System.out.println("\t1) Margherita  - Thin crust, Mozzarella, Tomatoes, Basil, Marinara");
         System.out.println("\t2) Veggie      - Regular crust, Mozzarella, Bell Peppers, Onions,");
         System.out.println("\t                 Mushrooms, Olives, Spinach, Pesto");
