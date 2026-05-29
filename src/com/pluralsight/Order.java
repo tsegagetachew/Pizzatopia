@@ -109,6 +109,8 @@ public class Order {
             writer.write(String.format("Order Total: $%.2f", getTotal()));
             writer.newLine();
             writer.write("Thank you for visiting Pizzatopia!");
+            writer.flush();
+            new File(fileName).getParentFile().listFiles();
             System.out.println("\nReceipt saved: " + fileName);
 
         } catch (IOException e) {

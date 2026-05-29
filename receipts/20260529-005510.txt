@@ -1,0 +1,11 @@
+Pizzatopia Receipt
+Date: 05/29/2026 12:55:10 AM
+
+Your Order: 
+
+Garlic Knots 1.)
+	Garlic Knots
+	Price: $1.50
+
+Order Total: $1.50
+Thank you for visiting Pizzatopia!
